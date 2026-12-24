@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-maroon: #380d19;
+  --color-burgundy: #571827;
+  --color-wine: #72283a;
+  --color-gold: #b8955b;
+  --color-gold-deep: #86642f;
+  --color-champagne: #d6bd8b;
+  --color-ivory: #f5efe5;
+  --color-cream: #ede2d3;
+  --color-espresso: #211716;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-label: var(--font-montserrat), system-ui, sans-serif;
+
+  --ease-royal: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-maroon);
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-maroon);
+}
+
+/* Small uppercase label */
+.label {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Eight-point star jali lattice, used at very low opacity */
+.jali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23B8955B' stroke-width='.8'%3E%3Cpath d='M48 6l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  animation: jali-drift 240s linear infinite;
+}
+@keyframes jali-drift {
+  to {
+    background-position: 960px 480px;
+  }
+}
+
+/* Hairline gold rule that draws on hover of a parent .group */
+.rule {
+  height: 1px;
+  background: var(--color-gold);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-royal);
+}
+
+/* Primary button: fill sweep on hover */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  background: var(--color-gold);
+  color: var(--color-maroon);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--ease-royal);
+}
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-champagne);
+  transform: translateY(101%);
+  transition: transform 0.6s var(--ease-royal);
+  z-index: -1;
+}
+.btn-gold:hover::before,
+.btn-gold:focus-visible::before {
+  transform: translateY(0);
+}
+.btn-gold .arrow {
+  transition: transform 0.5s var(--ease-royal);
+}
+.btn-gold:hover .arrow {
+  transform: translateX(6px);
+}
+
+.link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 0.45rem;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-royal), opacity 0.6s;
+}
+.link-line:hover::after {
+  transform: scaleX(0.35);
+  opacity: 1;
+}
+
+/* Imagery with a cursor label hides the system cursor while the seal is shown */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor],
+  [data-cursor] * {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .jali {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 4px;
+}
