@@ -21,7 +21,7 @@ export default function Royal() {
         </div>
 
         {/* overlapping frames with depth */}
-        <div className="relative mx-auto mt-12 h-[360px] max-w-5xl sm:h-[520px] md:mt-24 md:h-[720px]">
+        <div className="relative mx-auto mt-12 h-[380px] max-w-5xl pb-4 sm:h-[520px] md:mt-24 md:h-[720px] md:pb-0">
           {/* left */}
           <Parallax amount={34} className="absolute bottom-0 left-0 w-[34%] md:w-[30%]">
             <Tilt max={9}>

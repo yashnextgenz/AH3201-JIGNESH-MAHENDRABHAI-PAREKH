@@ -39,7 +39,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       <Header home={false} />
       <main>
         {/* ---- Hero: framed portrait + royal typography ---- */}
-        <section className="relative overflow-hidden bg-maroon pb-24 pt-36 text-ivory md:pb-32 md:pt-48">
+        <section className="relative overflow-hidden bg-maroon pb-16 pt-28 text-ivory md:pb-32 md:pt-48">
           <div className="jali pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
           <div
             className="pointer-events-none absolute -right-[16%] top-[-6%] hidden aspect-square w-[52vw] rounded-full border border-gold/15 lg:block"
@@ -116,7 +116,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         </section>
 
         {/* ---- Gallery ---- */}
-        <section className="relative bg-ivory py-20 md:py-28">
+        <section className="relative bg-ivory py-14 md:py-28">
           <div className="mx-auto max-w-[1500px] px-5 md:px-10">
             <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -189,7 +189,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         </section>
 
         {/* ---- Next collection: framed preview, not a bare link ---- */}
-        <section className="relative overflow-hidden bg-burgundy py-24 text-ivory md:py-32">
+        <section className="relative overflow-hidden bg-burgundy py-16 text-ivory md:py-32">
           <div className="jali pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
           <div className="relative mx-auto grid max-w-[1500px] gap-12 px-5 md:px-10 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="lg:col-span-6">

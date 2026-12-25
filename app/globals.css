@@ -22,6 +22,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-maroon);
+  overflow-x: clip;
 }
 
 body {

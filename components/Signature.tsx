@@ -8,6 +8,13 @@ import Photo from "./Photo";
 import { FadeUp, ImageReveal, Lines, Tilt } from "./motion";
 import { PIECES, links, type Piece } from "@/lib/site";
 
+const ARCH_PATH_SVG =
+  "M 50 2.7 C 56.5 7.56 64 7.02 69 12.96 C 75.5 14.58 81.5 20.52 83.5 27 C 90 31.1 94.5 38.34 94.5 46.98 L 94.5 105.3 L 5.5 105.3 L 5.5 46.98 C 5.5 38.34 10 31.1 16.5 27 C 18.5 20.52 24.5 14.58 31 12.96 C 36 7.02 43.5 7.56 50 2.7 Z";
+
+const ARCH_MASK_URI = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 108' preserveAspectRatio='none'><path d='${ARCH_PATH_SVG}' fill='black'/></svg>`,
+)}")`;
+
 function PieceCard({ p, i, onOpen }: { p: Piece; i: number; onOpen: (p: Piece) => void }) {
   return (
     <FadeUp delay={(i % 3) * 0.1}>
@@ -19,17 +26,73 @@ function PieceCard({ p, i, onOpen }: { p: Piece; i: number; onOpen: (p: Piece) =
         aria-label={`Explore details of ${p.name}`}
       >
         <Tilt max={5}>
-          <ImageReveal className={p.shape === "arch" ? "rounded-t-[999px]" : ""}>
-            <Photo
-              src={p.src}
-              alt={`${p.name}, ${p.category.toLowerCase()}`}
-              tone={p.tone}
-              zoom={p.zoom}
-              className={`${p.ratio} ${p.shape === "arch" ? "rounded-t-[999px]" : ""} ring-1 ring-gold/40`}
-              imgClassName="transition-transform duration-[1600ms] ease-[var(--ease-royal)] group-hover:!scale-[1.06]"
-              sizes="(min-width:1024px) 30vw, 90vw"
-            />
-          </ImageReveal>
+          <div className="relative">
+            <div
+              style={{
+                maskImage: ARCH_MASK_URI,
+                WebkitMaskImage: ARCH_MASK_URI,
+                maskSize: "100% 100%",
+                WebkitMaskSize: "100% 100%",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+              }}
+            >
+              <ImageReveal>
+                <Photo
+                  src={p.src}
+                  alt={`${p.name}, ${p.category.toLowerCase()}`}
+                  tone={p.tone}
+                  zoom={p.zoom}
+                  className={p.ratio}
+                  imgClassName="transition-transform duration-[1600ms] ease-[var(--ease-royal)] group-hover:!scale-[1.06]"
+                  sizes="(min-width:1024px) 30vw, 90vw"
+                />
+              </ImageReveal>
+            </div>
+
+            {/* Gold scalloped arch outline */}
+            <svg
+              viewBox="0 0 100 108"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d={ARCH_PATH_SVG}
+                stroke="#B8955B"
+                strokeWidth="0.9"
+                vectorEffect="non-scaling-stroke"
+                className="transition-colors duration-500 group-hover:stroke-[#D6BD8B]"
+              />
+            </svg>
+
+            {/* Delicate gold lotus botanical accents at bottom corners */}
+            <svg
+              viewBox="0 0 64 84"
+              className="pointer-events-none absolute -bottom-1 -left-2 z-10 h-20 w-auto text-gold/75 transition-transform duration-700 ease-[var(--ease-royal)] group-hover:-translate-y-0.5"
+              fill="none"
+              aria-hidden
+            >
+              <path d="M34 82c0-20-4-38-12-52" stroke="currentColor" strokeWidth="1" />
+              <path d="M22 30c-8-4-13-10-13-17 7 1 13 7 13 17Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M22 30c3-9 9-15 16-17-1 8-7 14-16 17Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M22 30c-3-10 0-19 5-24 3 6 3 15-5 24Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M29 54c-9-3-15-8-18-14 8 1 14 6 18 14Z" stroke="currentColor" strokeWidth="0.9" />
+            </svg>
+            <svg
+              viewBox="0 0 64 84"
+              className="pointer-events-none absolute -bottom-1 -right-2 z-10 h-20 w-auto text-gold/75 transition-transform duration-700 ease-[var(--ease-royal)] group-hover:-translate-y-0.5"
+              fill="none"
+              aria-hidden
+            >
+              <path d="M30 82c0-20 4-38 12-52" stroke="currentColor" strokeWidth="1" />
+              <path d="M42 30c8-4 13-10 13-17-7 1-13 7-13 17Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M42 30c-3-9-9-15-16-17 1 8 7 14 16 17Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M42 30c3-10 0-19-5-24-3 6-3 15 5 24Z" stroke="currentColor" strokeWidth="1" fill="#F5EFE5" fillOpacity="0.55" />
+              <path d="M35 54c9-3 15-8 18-14-8 1-14 6-18 14Z" stroke="currentColor" strokeWidth="0.9" />
+            </svg>
+          </div>
         </Tilt>
         <div className="mt-6 flex items-start justify-between gap-4">
           <div>

@@ -14,12 +14,12 @@ const layout = [
   "lg:col-span-8",
 ];
 const heights = [
-  "aspect-[4/5] lg:aspect-auto",
-  "aspect-[16/11] lg:aspect-auto",
-  "aspect-[4/5] lg:aspect-auto",
-  "aspect-[4/5] lg:aspect-auto",
-  "aspect-[4/5] lg:aspect-auto",
-  "aspect-[16/11] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
+  "aspect-[4/4.3] lg:aspect-auto",
 ];
 
 export default function Collections() {
