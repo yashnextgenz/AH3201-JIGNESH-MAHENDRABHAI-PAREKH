@@ -42,7 +42,7 @@ export default function Hero() {
             sizes="(max-width: 767px) 100vw, 1px"
             placeholder="blur"
             blurDataURL={blur["/images/hero-mobile-v6.webp"]}
-            className="object-cover object-[50%_14%]"
+            className="object-cover object-[50%_14%] opacity-90"
           />
         </motion.div>
         <div
@@ -74,7 +74,7 @@ export default function Hero() {
             quality={75}
             placeholder="blur"
             blurDataURL={blur["/images/hero-model.webp"]}
-            className="object-cover object-[72%_20%] lg:object-right"
+            className="object-cover object-[72%_20%] opacity-90 lg:object-right"
           />
         </motion.div>
         {/* Subtle breathing ambient gold warmth */}
