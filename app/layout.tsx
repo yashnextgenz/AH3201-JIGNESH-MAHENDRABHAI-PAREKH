@@ -31,12 +31,11 @@ export const metadata: Metadata = {
     template: `%s · ${BRAND.name}`,
   },
   description:
-    "Handcrafted 22K BIS hallmarked gold jewellery from Rajkot, Gujarat: pendant sets, necklace sets, earrings, bangles, rings and traditional jewellery. Enquire on WhatsApp.",
+    "Handcrafted 22K gold jewellery from Rajkot, Gujarat: pendant sets, necklace sets, earrings, bangles, rings and traditional jewellery. Enquire on WhatsApp.",
   keywords: [
     "JV Gold",
     "22K gold jewellery",
     "Rajkot gold jewellery",
-    "BIS hallmarked gold",
     "pendant sets",
     "gold necklace sets",
     "gold earrings",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${BRAND.name} · 22K Fine Gold Jewellery, Rajkot`,
     description:
-      "Handcrafted 22K gold from the ateliers of Rajkot — pendant sets, necklace sets, earrings, bangles, rings and traditional pieces.",
+      "Handcrafted 22K gold jewellery from Rajkot — pendant sets, necklace sets, earrings, bangles, rings and traditional pieces.",
     url: "/",
     siteName: BRAND.name,
     locale: "en_IN",
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${BRAND.name} · 22K Fine Gold Jewellery, Rajkot`,
-    description: "Handcrafted 22K BIS hallmarked gold jewellery from Rajkot, Gujarat.",
+    description: "Handcrafted 22K gold jewellery from Rajkot, Gujarat.",
     images: ["/images/hero-model.webp"],
   },
 };

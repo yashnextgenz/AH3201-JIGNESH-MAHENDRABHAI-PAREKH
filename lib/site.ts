@@ -3,10 +3,15 @@
  * NOTE: the official brand name has not been confirmed. "JV Gold" is a temporary
  * placeholder taken from the business e-mail handle. Change BRAND here (and the
  * monogram letters in components/Logo.tsx) once it is confirmed.
+ *
+ * NOTE: no production domain is registered yet. Set NEXT_PUBLIC_SITE_URL to the
+ * real domain before deploying — until then this falls back to a reserved
+ * placeholder domain (example.com) so canonical/OG/sitemap URLs never silently
+ * point at a domain nobody owns.
  */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://jvgold.in");
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://example.com");
 
 export const BRAND = {
   name: "JV Gold",

@@ -35,7 +35,7 @@ const CHAPTERS = [
     detailSrc: "/images/stud-01.webp",
     detailAlt: "Sculpted 22K gold stud earrings",
     detailTone: "light" as const,
-    badge: "22K BIS Hallmarked",
+    badge: "Hand-Finished in 22K Gold",
   },
   {
     id: "elegance",
