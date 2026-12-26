@@ -13,7 +13,7 @@ export default function Footer({ home = true }: { home?: boolean }) {
         <div className="border-t border-gold/40 pt-6 md:pt-14">
           <div className="grid gap-5 md:grid-cols-2 md:gap-14 lg:grid-cols-[1.5fr_1fr_1.2fr_1.4fr]">
             <div>
-              <Logo tone="light" className="[&_svg]:h-5 md:[&_svg]:h-6 [&_span:first-of-type]:text-[1.3rem] md:[&_span:first-of-type]:text-[1.65rem]" />
+              <Logo tone="light" className="[&_svg]:h-11 md:[&_svg]:h-13 [&_span_span:first-child]:text-[1.25rem] md:[&_span_span:first-child]:text-[1.55rem]" />
               <p className="mt-3 max-w-xs text-xs leading-relaxed text-ivory/75 md:mt-7 md:text-[0.95rem] md:leading-[1.9] md:text-ivory/80">
                 Timeless gold jewellery from Rajkot, where traditional artistry meets contemporary elegance.
               </p>

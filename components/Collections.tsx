@@ -55,7 +55,7 @@ export default function Collections() {
               key={c.slug}
               href={`/collections/${c.slug}`}
               data-cursor="Explore"
-              className={`group relative flex flex-col overflow-hidden bg-espresso ${layout[i]} ${heights[i]} ${
+              className={`group relative flex flex-col overflow-hidden bg-espresso transition-all duration-700 ease-[var(--ease-royal)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(32,8,14,0.22)] ${layout[i]} ${heights[i]} ${
                 i === 0 || i === 4 ? "md:col-span-1" : ""
               }`}
             >
@@ -73,24 +73,28 @@ export default function Collections() {
               </ImageReveal>
 
               {/* permanent scrim: dense enough that light photos never wash the type out */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso via-espresso/35 via-45% to-transparent to-75%" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-espresso/35 via-transparent via-30% to-transparent" />
-              <div className="pointer-events-none absolute inset-0 opacity-0 ring-1 ring-inset ring-champagne/0 transition-all duration-700 ease-[var(--ease-royal)] group-hover:opacity-100 group-hover:ring-champagne/50" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/95 via-espresso/65 via-55% to-espresso/15" />
+              {/* Diagonal champagne light-sheen sweep on hover */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-champagne/12 to-transparent transition-all duration-1000 ease-out group-hover:left-[140%]"
+              />
+              <div className="pointer-events-none absolute inset-0 opacity-0 ring-1 ring-inset ring-champagne/0 transition-all duration-700 ease-[var(--ease-royal)] group-hover:opacity-100 group-hover:ring-champagne/60" />
 
               <div className="relative mt-auto flex flex-col p-6 md:p-8">
-                <span className="label !text-[0.64rem] !tracking-[0.24em] text-champagne drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+                <span className="label inline-block w-fit rounded-xs bg-espresso/55 px-2.5 py-1 !text-[0.64rem] !tracking-[0.22em] text-[#F5E4BC] backdrop-blur-[2px] transition-colors duration-300 group-hover:bg-maroon/80">
                   0{i + 1} · {c.line}
                 </span>
                 <div className="mt-3 flex items-end justify-between gap-4">
                   <h3 className="font-display text-[clamp(2rem,3.4vw,3.1rem)] font-medium leading-[0.95] text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-[var(--ease-royal)] group-hover:-translate-y-1">
                     {c.name}
                   </h3>
-                  <span className="mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-champagne/60 bg-espresso/30 backdrop-blur-sm transition-all duration-700 ease-[var(--ease-royal)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-champagne group-hover:bg-gold group-hover:text-maroon">
-                    <ArrowUpRight size={20} strokeWidth={1.3} className="text-champagne transition-colors duration-700 group-hover:text-maroon" />
+                  <span className="mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-champagne/60 bg-espresso/30 backdrop-blur-sm transition-all duration-500 ease-[var(--ease-royal)] group-hover:scale-110 group-hover:rotate-45 group-hover:border-champagne group-hover:bg-gold group-hover:text-maroon">
+                    <ArrowUpRight size={20} strokeWidth={1.3} className="text-champagne transition-colors duration-500 group-hover:text-maroon" />
                   </span>
                 </div>
                 <span className="rule mt-5 block scale-x-[0.2] bg-gold/70 group-hover:scale-x-100 group-hover:bg-champagne" />
-                <span className="label mt-4 block !text-[0.6rem] text-ivory/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+                <span className="label mt-4 block !text-[0.6rem] text-ivory/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-champagne">
                   Explore Collection
                 </span>
               </div>

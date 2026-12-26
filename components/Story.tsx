@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { links } from "@/lib/site";
 import Ornament from "./Ornament";
 import Photo from "./Photo";
@@ -32,9 +32,9 @@ const CHAPTERS = [
     src: "/images/set-07.webp",
     alt: "22K gold pendant and earring ensemble on dark stone",
     tone: "dark" as const,
-    detailSrc: "/images/stud-03.webp",
+    detailSrc: "/images/stud-01.webp",
     detailAlt: "Sculpted 22K gold stud earrings",
-    detailTone: "dark" as const,
+    detailTone: "light" as const,
     badge: "22K BIS Hallmarked",
   },
   {
@@ -61,18 +61,21 @@ const ARCH_MASK = `url("data:image/svg+xml,${encodeURIComponent(
 )}")`;
 
 export default function Story() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
   const [active, setActive] = useState(0);
   const current = CHAPTERS[active];
 
   useEffect(() => {
+    if (!inView) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % CHAPTERS.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [active]);
+  }, [active, inView]);
 
   return (
-    <section id="story" className="relative overflow-hidden bg-[#FAF3E8] py-20 md:py-32">
+    <section ref={sectionRef} id="story" className="relative overflow-hidden bg-[#FAF3E8] py-20 md:py-32">
       {/* Subtle ambient radial warmth */}
       <div
         aria-hidden

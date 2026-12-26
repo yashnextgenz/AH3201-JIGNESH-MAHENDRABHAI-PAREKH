@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#380D19"/><path d="M14 56V30C14 17 22 9 32 9s18 8 18 21v26z" fill="none" stroke="#B8955B" stroke-width="1.6"/><text x="38" y="46" font-family="Georgia,serif" font-size="30" fill="#B8955B" text-anchor="middle">V</text><text x="26" y="45" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#D6BD8B" text-anchor="middle">J</text></svg>
+<svg 
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+        <linearGradient id="g" x1="10" y1="8" x2="110" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FAF0D4"/>
+            <stop offset="50%" stop-color="#D5B168"/>
+            <stop offset="100%" stop-color="#A57F3B"/>
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="12" fill="#2A0913"/>
+    <g transform="translate(3.2 9.5) scale(0.48)">
+        <polygon points="30,8 90,8 110,34 60,88 10,34" fill="none" stroke="url(#g)" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M30 8L42 22 60 8 78 22 90 8M10 34H30L42 22M110 34H90L78 22M30 34L60 88 90 34" fill="none" stroke="url(#g)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(39.5 24.5) scale(0.22)">
+            <path d="M34 18H72C84 18 92 24 100 38L128 84L164 18H172L124 104L79 26V66C79 98 58 114 34 114C16 114 6 102 8 92C10 85 17 83 22 88C26 92 24 104 38 104C54 104 64 91 64 66V24H50C41 24 35 21 34 18Z" fill="url(#g)"/>
+        </g>
+    </g>
+</svg>

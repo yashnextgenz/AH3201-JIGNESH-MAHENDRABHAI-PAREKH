@@ -4,6 +4,10 @@
  * placeholder taken from the business e-mail handle. Change BRAND here (and the
  * monogram letters in components/Logo.tsx) once it is confirmed.
  */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://jvgold.in");
+
 export const BRAND = {
   name: "JV Gold",
   legal: "JV Gold Private Limited",
@@ -66,7 +70,7 @@ export type Collection = {
 export const COLLECTIONS: Collection[] = [
   {
     slug: "pendant-sets",
-    name: "Pendant Sets",
+    name: "Pendants & Pendant Sets",
     line: "Pendant & earring ensembles",
     blurb:
       "Matched pendants and drop earrings, composed as a set. Geometric lattices, leaf motifs and teardrop accents.",
@@ -78,9 +82,9 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "necklace-sets",
-    name: "Gold Necklace Sets",
-    line: "Necklaces with matching earrings",
-    blurb: "Curved necklace pieces paired with earrings, set with fine stone accents.",
+    name: "Mangalsutra Pendants",
+    line: "Mangalsutra & matching earrings",
+    blurb: "Curved mangalsutra pendants paired with matching earrings, set with fine stone accents.",
     cover: img("neck-02"),
     zoom: 1.0,
     pos: "50% 82%",
@@ -89,14 +93,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "earrings",
-    name: "Earrings",
+    name: "Earrings & Hangings",
     line: "Drops & studs",
     blurb: "From slender chain drops to sculpted studs: everyday and occasion earrings.",
-    cover: img("stud-03"),
+    cover: img("stud-01"),
     zoom: 1.0,
     pos: "50% 50%",
-    tone: "dark",
-    images: [...range("drop", 8), ...range("stud", 20)],
+    tone: "light",
+    images: [...range("drop", 8), ...range("stud", 12)],
   },
   {
     slug: "bangles-bracelets",
@@ -111,7 +115,7 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "rings",
-    name: "Rings",
+    name: "Ladies & Gents Rings",
     line: "For him & for her",
     blurb: "Bold gents' signet-style rings and fine ladies' rings in graceful, light designs.",
     cover: img("ringm-03"),
@@ -123,9 +127,9 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "traditional",
     name: "Traditional Jewellery",
-    line: "Nose rings & nose pins",
+    line: "Bali, Bugadi & nose pins",
     blurb:
-      "Nath and nose-pin designs in traditional forms: peacocks, flowers and drops, set with coloured and white stones.",
+      "Rajwadi Bali, Single Stone Bali, Bugadi and nose-pin designs in traditional forms, set with coloured and white stones.",
     cover: img("nath-03-hd"),
     zoom: 1.0,
     pos: "50% 50%",
@@ -135,6 +139,7 @@ export const COLLECTIONS: Collection[] = [
         const id = `nath-${String(n).padStart(2, "0")}`;
         return img([1, 2, 3, 5, 6, 7, 9, 10].includes(n) ? `${id}-hd` : id);
       }),
+      ...range("bugadi", 18),
       ...range("pin", 8),
     ],
   },

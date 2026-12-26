@@ -37,7 +37,7 @@ export default function Photo({
         alt={alt}
         fill
         sizes={effSizes}
-        quality={90}
+        quality={75}
         placeholder={blurDataURL ? "blur" : "empty"}
         blurDataURL={blurDataURL}
         priority={priority}

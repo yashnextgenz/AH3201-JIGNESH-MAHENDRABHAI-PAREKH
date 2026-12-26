@@ -8,7 +8,7 @@ import blur from "@/lib/blur.json";
 import { links } from "@/lib/site";
 import { EASE, Lines } from "./motion";
 
-const START = 1.35; // after the entrance curtain
+const START = 0.55; // starts right as the preloader curtain lifts clear of the hero
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -34,12 +34,14 @@ export default function Hero() {
           className="relative h-full w-full"
         >
           <Image
-            src="/images/hero-model-mobile.webp"
+            src="/images/hero-mobile-v2.webp"
             alt="Model wearing JV Gold 22K floral necklace set, jhumkas and bangles"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 100vw, 1px"
             quality={90}
+            placeholder="blur"
+            blurDataURL={blur["/images/hero-mobile-v2.webp"]}
             className="object-cover object-[50%_22%]"
           />
         </motion.div>
@@ -60,7 +62,7 @@ export default function Hero() {
         <motion.div
           initial={{ scale: 1.06 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 2.4, ease: EASE, delay: START - 0.25 }}
+          transition={{ duration: 1.8, ease: EASE, delay: START - 0.15 }}
           className="relative h-full w-full"
         >
           <Image
@@ -68,13 +70,20 @@ export default function Hero() {
             alt="Model wearing JV Gold 22K floral necklace set and drop earrings"
             fill
             priority
-            sizes="100vw"
-            quality={90}
+            sizes="(min-width: 768px) 100vw, 1px"
+            quality={75}
             placeholder="blur"
             blurDataURL={blur["/images/hero-model.webp"]}
             className="object-cover object-center lg:object-right"
           />
         </motion.div>
+        {/* Subtle breathing ambient gold warmth */}
+        <motion.div
+          aria-hidden
+          animate={{ opacity: [0.16, 0.3, 0.16], scale: [0.96, 1.04, 0.96] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute left-[10%] top-[28%] h-[420px] w-[420px] rounded-full bg-gold/15 blur-3xl"
+        />
         <div
           className="absolute inset-0"
           style={{
@@ -105,22 +114,22 @@ export default function Hero() {
             stagger={0.12}
             className="group/title cursor-default font-display text-[2.7rem] font-medium uppercase leading-[0.98] tracking-[0.01em] text-ivory sm:text-[3.6rem] lg:text-[4.35rem]"
           >
-            <span className="inline-block transition-all duration-500 ease-[var(--ease-royal)] hover:translate-x-1 hover:text-champagne/95">
+            <span className="inline-block origin-left transition-all duration-500 ease-[var(--ease-royal)] hover:tracking-[0.035em] hover:text-champagne">
               Timeless
             </span>
-            <span className="inline-block transition-all duration-500 ease-[var(--ease-royal)] hover:translate-x-1 hover:text-champagne/95">
+            <span className="inline-block origin-left transition-all duration-500 ease-[var(--ease-royal)] hover:tracking-[0.035em] hover:text-champagne">
               Pieces
             </span>
-            <span className="inline-block transition-all duration-500 ease-[var(--ease-royal)] hover:translate-x-1">
+            <span className="inline-block origin-left transition-all duration-500 ease-[var(--ease-royal)] hover:scale-[1.03]">
               <motion.em
                 animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
                 transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
-                className="relative inline-block bg-gradient-to-r from-[#D4B982] via-[#FFF1CC] to-[#D4B982] bg-[length:200%_auto] bg-clip-text pr-1.5 font-serif font-normal italic text-transparent transition-all duration-500 hover:tracking-[0.03em] hover:drop-shadow-[0_0_24px_rgba(230,206,154,0.45)]"
+                className="relative inline-block bg-gradient-to-r from-[#D4B982] via-[#FFF1CC] to-[#D4B982] bg-[length:200%_auto] bg-clip-text pr-1.5 font-serif font-normal italic text-transparent transition-all duration-500 hover:tracking-[0.04em] hover:drop-shadow-[0_0_28px_rgba(230,206,154,0.55)]"
               >
                 Modern
               </motion.em>
             </span>
-            <span className="inline-block transition-all duration-500 ease-[var(--ease-royal)] hover:translate-x-1 hover:text-champagne/95">
+            <span className="inline-block origin-left transition-all duration-500 ease-[var(--ease-royal)] hover:tracking-[0.035em] hover:text-champagne">
               Expression
             </span>
           </Lines>
@@ -137,36 +146,46 @@ export default function Hero() {
 
           {/* Dual Interactive CTA Row */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: START + 0.52 }}
             className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4"
           >
-            <a
+            <motion.a
               href="#collections"
-              className="group relative inline-flex w-full items-center justify-center gap-3.5 overflow-hidden bg-gradient-to-r from-[#D9C08C] via-[#ECD7A8] to-[#C49E5C] px-8 py-4 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-[#320A15] shadow-[0_12px_34px_rgba(217,192,140,0.26)] ring-1 ring-inset ring-white/45 transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(217,192,140,0.4)] sm:w-auto"
+              whileHover={{ y: -3, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: 0.28, ease: EASE }}
+              className="group relative inline-flex w-full items-center justify-center gap-3.5 overflow-hidden bg-gradient-to-r from-[#D9C08C] via-[#ECD7A8] to-[#C49E5C] px-8 py-4 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-[#320A15] shadow-[0_12px_34px_rgba(217,192,140,0.26)] ring-1 ring-inset ring-white/45 transition-all duration-500 hover:shadow-[0_18px_46px_rgba(217,192,140,0.48)] hover:ring-white/80 sm:w-auto"
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/45 to-transparent transition-all duration-700 ease-out group-hover:left-[140%]"
+                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/55 to-transparent transition-all duration-700 ease-out group-hover:left-[140%]"
               />
               <span className="relative">Explore Collections</span>
               <ArrowRight
                 size={15}
                 strokeWidth={2}
-                className="relative transition-transform duration-300 group-hover:translate-x-1"
+                className="relative transition-transform duration-300 group-hover:translate-x-1.5"
               />
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href={links.wa()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-full items-center justify-center gap-2.5 border border-gold/45 bg-maroon/35 px-6 py-4 text-[0.76rem] font-medium uppercase tracking-[0.18em] text-champagne backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-champagne hover:bg-maroon/65 hover:text-ivory sm:w-auto"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: 0.28, ease: EASE }}
+              className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden border border-gold/55 bg-maroon/35 px-6 py-4 text-[0.76rem] font-medium uppercase tracking-[0.18em] text-champagne backdrop-blur-sm transition-colors duration-500 hover:border-champagne hover:text-maroon sm:w-auto"
             >
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-champagne transition-transform duration-500 ease-[var(--ease-royal)] group-hover:scale-y-100"
+              />
               <MessageCircle size={14} strokeWidth={1.7} className="transition-transform duration-300 group-hover:scale-110" />
               <span>Book a Viewing</span>
-            </a>
+            </motion.a>
           </motion.div>
         </div>
       </motion.div>

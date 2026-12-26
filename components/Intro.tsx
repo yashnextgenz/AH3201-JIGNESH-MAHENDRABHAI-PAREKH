@@ -5,7 +5,7 @@ import { FadeUp, ImageReveal, Lines, Parallax } from "./motion";
 
 export default function Intro() {
   return (
-    <section id="story" className="relative bg-ivory py-16 md:py-36">
+    <section id="intro" className="relative bg-ivory py-16 md:py-36">
       <div className="mx-auto grid max-w-[1500px] items-center gap-10 px-5 md:gap-16 md:px-10 lg:grid-cols-12 lg:gap-8">
         <div className="relative lg:col-span-5">
           <Parallax amount={26}>
@@ -25,8 +25,9 @@ export default function Intro() {
           <FadeUp delay={0.3} className="absolute -bottom-10 right-0 hidden w-[44%] max-w-[230px] lg:block">
             <div className="border-[6px] border-ivory">
               <Photo
-                src="/images/stud-03.webp"
-                alt="Pair of square gold stud earrings"
+                src="/images/stud-01.webp"
+                alt="Pair of 22K gold and diamond stud earrings"
+                tone="light"
                 className="aspect-square"
                 zoom={1}
                 sizes="220px"

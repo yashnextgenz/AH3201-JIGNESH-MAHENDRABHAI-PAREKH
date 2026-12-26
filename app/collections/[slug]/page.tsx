@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Ornament from "@/components/Ornament";
@@ -16,18 +17,43 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = COLLECTIONS.find((x) => x.slug === slug);
-  return c ? { title: c.name, description: c.blurb, openGraph: { images: [{ url: c.cover }] } } : {};
+  if (!c) return {};
+  return {
+    title: `${c.name} · 22K Gold`,
+    description: `${c.blurb} Browse ${c.images.length} designs from JV Gold, Rajkot.`,
+    alternates: { canonical: `/collections/${c.slug}` },
+    openGraph: {
+      title: `${c.name} · JV Gold`,
+      description: c.blurb,
+      url: `/collections/${c.slug}`,
+      images: [{ url: c.cover, alt: `${c.name} – ${c.line}` }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${c.name} · JV Gold`,
+      description: c.blurb,
+      images: [c.cover],
+    },
+  };
 }
 
 const toneFor = (src: string) => {
   const n = src.split("/").pop() ?? "";
   if (/^(bangle|chain|ringm)/.test(n)) return "white" as const;
-  if (/^(neck|drop|pin|ringw)/.test(n)) return "light" as const;
+  if (/^(neck|drop|pin|ringw|stud)/.test(n)) return "light" as const;
   return "dark" as const;
 };
 const zoomFor = (src: string) => (/\/drop-/.test(src) ? 1.0 : 1);
 
-export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
+const ARCH_PATH =
+  "M 50 2.7 C 56.5 7.56 64 7.02 69 12.96 C 75.5 14.58 81.5 20.52 83.5 27 C 90 31.1 94.5 38.34 94.5 46.98 L 94.5 105.3 L 5.5 105.3 L 5.5 46.98 C 5.5 38.34 10 31.1 16.5 27 C 18.5 20.52 24.5 14.58 31 12.96 C 36 7.02 43.5 7.56 50 2.7 Z";
+
+const ARCH_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 108' preserveAspectRatio='none'><path d='${ARCH_PATH}' fill='black'/></svg>`,
+)}")`;
+
+async function CollectionContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const idx = COLLECTIONS.findIndex((c) => c.slug === slug);
   if (idx < 0) notFound();
@@ -35,43 +61,37 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   const next = COLLECTIONS[(idx + 1) % COLLECTIONS.length];
 
   return (
-    <>
-      <Header home={false} />
-      <main>
-        {/* ---- Hero: framed portrait + royal typography ---- */}
-        <section className="relative overflow-hidden bg-maroon pb-16 pt-28 text-ivory md:pb-32 md:pt-48">
-          <div className="jali pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
+    <main>
+        {/* ---- Hero: balanced editorial layout + Mughal arch portrait ---- */}
+        <section className="relative overflow-hidden bg-maroon pb-12 pt-24 text-ivory md:pb-16 md:pt-28">
+          <div className="jali pointer-events-none absolute inset-0 opacity-[0.045]" aria-hidden />
           <div
-            className="pointer-events-none absolute -right-[16%] top-[-6%] hidden aspect-square w-[52vw] rounded-full border border-gold/15 lg:block"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-[6%] top-[4%] hidden aspect-square w-[38vw] rounded-full border border-gold/10 lg:block"
+            className="pointer-events-none absolute right-[8%] top-1/2 h-[360px] w-[360px] -translate-y-1/2 rounded-full bg-gold/10 blur-3xl"
             aria-hidden
           />
 
-          <div className="relative mx-auto max-w-[1500px] px-5 md:px-10">
-            <Link href="/#collections" className="link-line label text-champagne">
-              <ArrowLeft size={14} strokeWidth={1.5} /> All collections
-            </Link>
+          <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-6">
+                <Link href="/#collections" className="link-line label mb-6 text-champagne">
+                  <ArrowLeft size={14} strokeWidth={1.5} /> All collections
+                </Link>
 
-            <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-              <div className="lg:col-span-7">
-                <div className="flex items-center gap-4 text-champagne">
+                <div className="flex items-center gap-2.5 text-champagne">
                   <span className="font-display text-sm italic text-gold">0{idx + 1}</span>
-                  <Ornament color="#D6BD8B" />
+                  <span className="text-gold/60" aria-hidden>·</span>
                   <span className="label">{c.line}</span>
                 </div>
                 <Lines
                   as="h1"
                   immediate
-                  className="mt-6 font-display text-[clamp(3.1rem,8.6vw,6.8rem)] font-medium leading-[0.95]"
+                  className="mt-4 font-display text-[clamp(2.6rem,5.5vw,4.75rem)] font-medium leading-[0.98]"
                 >
                   <>{c.name}</>
                 </Lines>
-                <FadeUp immediate delay={0.35} className="mt-8 max-w-md">
-                  <p className="leading-[1.9] text-ivory/80">{c.blurb}</p>
-                  <div className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-4">
+                <FadeUp immediate delay={0.3} className="mt-5 max-w-md">
+                  <p className="leading-[1.8] text-ivory/80">{c.blurb}</p>
+                  <div className="mt-7 flex flex-wrap items-center gap-5">
                     <a
                       href={links.wa(`Hello, I would like to enquire about your ${c.name} collection.`)}
                       target="_blank"
@@ -80,34 +100,98 @@ export default async function CollectionPage({ params }: PageProps<"/collections
                     >
                       <MessageCircle size={15} strokeWidth={1.5} /> Enquire on WhatsApp
                     </a>
-                    <span className="label text-gold">{c.images.length} Designs</span>
+                    <span className="border border-gold/35 px-4 py-2.5 font-label text-[0.65rem] uppercase tracking-[0.22em] text-champagne">
+                      {c.images.length} Designs
+                    </span>
                   </div>
                 </FadeUp>
               </div>
 
-              {/* framed portrait, palace-arch silhouette */}
-              <FadeUp immediate delay={0.2} className="relative mx-auto w-[78%] max-w-[380px] lg:col-span-5 lg:ml-auto lg:w-full lg:max-w-[440px]">
-                <Tilt max={5}>
+              {/* Framed portrait in Mughal scalloped arch with gold lotus & mandala illustrations */}
+              <FadeUp immediate delay={0.18} className="relative mx-auto w-[85%] max-w-[360px] lg:col-span-6 lg:ml-auto lg:w-full lg:max-w-[400px]">
+                {/* Subtle heritage mandala halo behind the arch */}
+                <svg
+                  viewBox="0 0 240 240"
+                  className="pointer-events-none absolute -right-12 -top-12 -z-10 h-64 w-64 text-gold/15 md:h-72 md:w-72"
+                  fill="none"
+                  aria-hidden
+                >
+                  <circle cx="120" cy="120" r="108" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 4" />
+                  <circle cx="120" cy="120" r="88" stroke="currentColor" strokeWidth="0.7" />
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <path
+                      key={i}
+                      d="M120 12 C128 36 128 52 120 72 C112 52 112 36 120 12 Z"
+                      transform={`rotate(${i * 30} 120 120)`}
+                      stroke="currentColor"
+                      strokeWidth="0.8"
+                    />
+                  ))}
+                </svg>
+
+                <Tilt max={4}>
                   <div className="relative">
-                    <div className="absolute -inset-3 rounded-t-[999px] border border-gold/50 md:-inset-4" aria-hidden />
-                    <ImageReveal className="rounded-t-[999px]">
-                      <Photo
-                        src={c.cover}
-                        alt={`${c.name} – ${c.line}`}
-                        tone={c.tone}
-                        zoom={c.zoom * 1.02}
-                        pos={c.pos}
-                        className="aspect-[4/5.1] rounded-t-[999px] ring-1 ring-gold/60"
-                        sizes="(min-width:1024px) 35vw, 70vw"
-                      />
-                    </ImageReveal>
-                    <span className="absolute -bottom-3 -right-3 flex h-20 w-20 items-center justify-center rounded-full border border-gold/60 bg-maroon md:h-24 md:w-24">
-                      <span className="text-center font-display text-[0.65rem] italic leading-tight text-champagne">
-                        Est. in
-                        <br />
-                        Gold
-                      </span>
-                    </span>
+                    <div
+                      style={{
+                        maskImage: ARCH_MASK,
+                        WebkitMaskImage: ARCH_MASK,
+                        maskSize: "100% 100%",
+                        WebkitMaskSize: "100% 100%",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                      }}
+                    >
+                      <ImageReveal>
+                        <Photo
+                          src={c.cover}
+                          alt={`${c.name} – ${c.line}`}
+                          tone={c.tone}
+                          zoom={c.zoom * 1.02}
+                          pos={c.pos}
+                          className="aspect-[4/4.2]"
+                          sizes="(min-width:1024px) 32vw, 85vw"
+                          priority
+                        />
+                      </ImageReveal>
+                    </div>
+                    <svg
+                      viewBox="0 0 100 108"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                      fill="none"
+                      aria-hidden
+                    >
+                      <path d={ARCH_PATH} stroke="#D6BD8B" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+                    </svg>
+
+                    {/* Gold lotus botanical illustration — bottom left */}
+                    <svg
+                      viewBox="0 0 90 120"
+                      className="pointer-events-none absolute -bottom-3 -left-6 z-10 h-28 w-auto text-champagne/80 md:-left-8 md:h-32"
+                      fill="none"
+                      aria-hidden
+                    >
+                      <path d="M48 116c0-28-6-54-18-76" stroke="currentColor" strokeWidth="1.15" />
+                      <path d="M30 40c-11-5-18-14-18-24 10 2 18 10 18 24Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M30 40c4-13 13-22 22-24-2 11-10 20-22 24Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M30 40c-4-14 0-27 7-34 5 9 4 21-7 34Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M41 74c-12-4-21-11-24-20 11 1 20 8 24 20Z" stroke="currentColor" strokeWidth="1" fill="#380D19" fillOpacity="0.7" />
+                      <path d="M45 94c9-7 14-16 14-25-8 4-13 13-14 25Z" stroke="currentColor" strokeWidth="1" fill="#380D19" fillOpacity="0.7" />
+                    </svg>
+
+                    {/* Gold lotus botanical illustration — bottom right */}
+                    <svg
+                      viewBox="0 0 90 120"
+                      className="pointer-events-none absolute -bottom-3 -right-5 z-10 h-28 w-auto text-champagne/80 md:-right-7 md:h-32"
+                      fill="none"
+                      aria-hidden
+                    >
+                      <path d="M42 116c0-26 6-50 17-70" stroke="currentColor" strokeWidth="1.15" />
+                      <path d="M59 46c11-5 18-14 18-24-10 2-18 10-18 24Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M59 46c-4-13-13-22-22-24 2 11 10 20 22 24Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M59 46c4-14 0-27-7-34-5 9-4 21 7 34Z" stroke="currentColor" strokeWidth="1.15" fill="#380D19" fillOpacity="0.82" />
+                      <path d="M49 82c12-4 19-11 22-19-10 1-18 7-22 19Z" stroke="currentColor" strokeWidth="1" fill="#380D19" fillOpacity="0.7" />
+                    </svg>
                   </div>
                 </Tilt>
               </FadeUp>
@@ -235,6 +319,16 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           </div>
         </section>
       </main>
+  );
+}
+
+export default function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
+  return (
+    <>
+      <Header home={false} />
+      <Suspense fallback={<main className="min-h-screen bg-maroon" />}>
+        <CollectionContent params={params} />
+      </Suspense>
       <Footer home={false} />
     </>
   );

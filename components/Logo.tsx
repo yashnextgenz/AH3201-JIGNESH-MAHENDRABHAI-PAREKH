@@ -1,35 +1,71 @@
+import { useId } from "react";
 import { BRAND } from "@/lib/site";
 
 type Tone = "light" | "dark"; // light = for dark backgrounds, dark = for light backgrounds
 
 const palette = {
-  light: { a: "#D6BD8B", b: "#B8955B", text: "#F5EFE5", sub: "#D6BD8B" },
-  dark: { a: "#B8955B", b: "#72283A", text: "#380D19", sub: "#B8955B" },
+  light: {
+    g0: "#FAF0D4",
+    g1: "#D5B168",
+    g2: "#A57F3B",
+    text: "#F5EFE5",
+    sub: "#D6BD8B",
+  },
+  dark: {
+    g0: "#D6B265",
+    g1: "#A88138",
+    g2: "#6F511C",
+    text: "#380D19",
+    sub: "#86642F",
+  },
 };
 
-/** Custom monogram: interlaced serif initials inside a palace-arch frame. */
+/** Faceted diamond line-art emblem framing a crisp serif JV monogram. */
 export function Monogram({ tone = "light", className = "" }: { tone?: Tone; className?: string }) {
+  const uid = useId().replace(/:/g, "");
+  const gradId = `jv-diamond-${uid}`;
   const c = palette[tone];
-  const [first, second] = BRAND.initials;
+
   return (
-    <svg viewBox="0 0 64 76" className={className} role="img" aria-label={`${BRAND.name} monogram`} fill="none">
-      {/* outer + inner arch */}
-      <path d="M6 72V32C6 14 18 4 32 4s26 10 26 28v40z" stroke={c.b} strokeWidth="1" />
-      <path d="M10.5 68V32.5C10.5 17 20.5 8.5 32 8.5s21.5 8.5 21.5 24V68z" stroke={c.a} strokeWidth=".6" opacity=".7" />
-      {/* crown diamond */}
-      <path d="M32 0.8l2.2 2.7L32 6.2l-2.2-2.7z" fill={c.a} />
-      {/* initials */}
-      <g fontFamily="var(--font-cormorant), 'Cormorant Garamond', Georgia, serif" textAnchor="middle">
-        <text x="40" y="56" fontSize="42" fontWeight="500" fill={c.b}>
-          {second}
-        </text>
-        <text x="25" y="54" fontSize="44" fontStyle="italic" fontWeight="500" fill={c.a}>
-          {first}
-        </text>
-      </g>
-      {/* base ornament */}
-      <path d="M16 68h32" stroke={c.a} strokeWidth=".6" />
-      <circle cx="32" cy="68" r="1.4" fill={c.a} />
+    <svg
+      viewBox="0 0 120 96"
+      className={`drop-shadow-[0_2px_8px_rgba(213,177,104,0.18)] ${className}`}
+      role="img"
+      aria-label={`${BRAND.name} diamond monogram`}
+      fill="none"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="10" y1="8" x2="110" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={c.g0} />
+          <stop offset="50%" stopColor={c.g1} />
+          <stop offset="100%" stopColor={c.g2} />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Diamond Silhouette */}
+      <polygon
+        points="30,8 90,8 110,34 60,88 10,34"
+        stroke={`url(#${gradId})`}
+        strokeWidth="2.8"
+        strokeLinejoin="round"
+      />
+
+      {/* Inner Facet Lines framing the center shield */}
+      <path
+        d="M30 8 L42 22 L60 8 L78 22 L90 8 M10 34 H30 L42 22 M110 34 H90 L78 22 M30 34 L60 88 L90 34"
+        stroke={`url(#${gradId})`}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Interlaced JV Ligature centered cleanly inside the diamond shield */}
+        <g transform="translate(39.5 24.5) scale(0.22)">
+          <path
+            d="M34 18 H72 C84 18 92 24 100 38 L128 84 L164 18 H172 L124 104 L79 26 V66 C79 98 58 114 34 114 C16 114 6 102 8 92 C10 85 17 83 22 88 C26 92 24 104 38 104 C54 104 64 91 64 66 V24 H50 C41 24 35 21 34 18 Z"
+            fill={`url(#${gradId})`}
+          />
+        </g>
     </svg>
   );
 }
@@ -45,9 +81,13 @@ export default function Logo({
 }) {
   const c = palette[tone];
   if (variant === "mark") return <Monogram tone={tone} className={className} />;
+
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <Monogram tone={tone} className="h-11 w-auto" />
+    <span className={`group/logo inline-flex items-center gap-3.5 ${className}`}>
+      <Monogram
+        tone={tone}
+        className="h-12 w-auto transition-transform duration-500 ease-[var(--ease-royal)] group-hover/logo:scale-105 md:h-14"
+      />
       <span className="flex flex-col leading-none">
         <span
           className="font-display text-[1.7rem] font-medium uppercase tracking-[0.22em]"

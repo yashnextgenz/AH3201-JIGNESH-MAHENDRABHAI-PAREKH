@@ -1,12 +1,30 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, ChevronRight, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { EASE } from "./motion";
-import { BRAND, COLLECTIONS, CONTACT, links } from "@/lib/site";
+import { BRAND, CONTACT, links } from "@/lib/site";
+
+const COLLECTION_MENU = [
+  { label: "Pendants & Pendant Sets", href: "/collections/pendant-sets" },
+  { label: "Mangalsutra Pendants", href: "/collections/necklace-sets" },
+  { label: "Earrings & Hangings", href: "/collections/earrings" },
+  { label: "Bangles & Bracelets", href: "/collections/bangles-bracelets" },
+  { label: "Ladies & Gents Rings", href: "/collections/rings" },
+  {
+    label: "Traditional Jewellery",
+    href: "/collections/traditional",
+    children: [
+      { label: "Rajwadi Bali", href: "/collections/traditional" },
+      { label: "Single Stone Bali", href: "/collections/traditional" },
+      { label: "Bugadi", href: "/collections/traditional" },
+      { label: "Elegant Nosepins", href: "/collections/traditional" },
+    ],
+  },
+];
 
 const HEADER_NAV = [
   { label: "Home", href: "#home", id: "home" },
@@ -20,6 +38,7 @@ export default function Header({ home = true }: { home?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState(false);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
@@ -77,7 +96,7 @@ export default function Header({ home = true }: { home?: boolean }) {
       >
         <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto] items-center gap-6 px-5 md:px-10 lg:grid-cols-[1fr_auto_1fr]">
           <Link href="/" aria-label={`${BRAND.name} home`} className="justify-self-start" onClick={() => setOpen(false)}>
-            <Logo tone="light" className="[&_svg]:h-9 md:[&_svg]:h-11 [&_span_span:first-child]:text-[1.25rem] md:[&_span_span:first-child]:text-[1.55rem]" />
+            <Logo tone="light" className="[&_svg]:h-11 md:[&_svg]:h-13 [&_span_span:first-child]:text-[1.25rem] md:[&_span_span:first-child]:text-[1.55rem]" />
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -126,19 +145,74 @@ export default function Header({ home = true }: { home?: boolean }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.22, ease: EASE }}
-                        className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-2"
+                        className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2"
                       >
                         <div className="border border-gold/30 bg-maroon/95 p-1.5 shadow-2xl backdrop-blur-md">
-                          {COLLECTIONS.map((c) => (
-                            <Link
-                              key={c.slug}
-                              href={`/collections/${c.slug}`}
-                              onClick={() => setDropdownOpen(false)}
-                              className="block px-3.5 py-2 text-[0.82rem] text-ivory/85 transition-all duration-300 hover:translate-x-1 hover:bg-white/10 hover:text-champagne"
-                            >
-                              {c.name}
-                            </Link>
-                          ))}
+                          {COLLECTION_MENU.map((c) =>
+                            c.children ? (
+                              <div
+                                key={c.label}
+                                className="relative"
+                                onMouseEnter={() => setSubOpen(true)}
+                                onMouseLeave={() => setSubOpen(false)}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <Link
+                                    href={c.href}
+                                    onClick={() => {
+                                      setDropdownOpen(false);
+                                      setSubOpen(false);
+                                    }}
+                                    className="flex flex-1 items-center justify-between px-3.5 py-2 text-[0.82rem] text-ivory/85 transition-all duration-300 hover:translate-x-1 hover:bg-white/10 hover:text-champagne"
+                                  >
+                                    <span>{c.label}</span>
+                                    <ChevronRight
+                                      size={14}
+                                      strokeWidth={1.6}
+                                      className={`transition-transform duration-300 ${subOpen ? "translate-x-0.5 text-champagne" : ""}`}
+                                    />
+                                  </Link>
+                                </div>
+
+                                <AnimatePresence>
+                                  {subOpen && (
+                                    <motion.div
+                                      initial={{ opacity: 0, x: -6 }}
+                                      animate={{ opacity: 1, x: 0 }}
+                                      exit={{ opacity: 0, x: -6 }}
+                                      transition={{ duration: 0.18, ease: EASE }}
+                                      className="absolute left-full top-0 w-52 pl-1.5"
+                                    >
+                                      <div className="border border-gold/30 bg-maroon/95 p-1.5 shadow-2xl backdrop-blur-md">
+                                        {c.children.map((sub) => (
+                                          <Link
+                                            key={sub.label}
+                                            href={sub.href}
+                                            onClick={() => {
+                                              setDropdownOpen(false);
+                                              setSubOpen(false);
+                                            }}
+                                            className="block px-3.5 py-2 text-[0.8rem] text-ivory/85 transition-all duration-300 hover:translate-x-1 hover:bg-white/10 hover:text-champagne"
+                                          >
+                                            {sub.label}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </div>
+                            ) : (
+                              <Link
+                                key={c.label}
+                                href={c.href}
+                                onClick={() => setDropdownOpen(false)}
+                                className="block px-3.5 py-2 text-[0.82rem] text-ivory/85 transition-all duration-300 hover:translate-x-1 hover:bg-white/10 hover:text-champagne"
+                              >
+                                {c.label}
+                              </Link>
+                            ),
+                          )}
                         </div>
                       </motion.div>
                     )}
