@@ -42,14 +42,14 @@ export default function Hero() {
             quality={90}
             placeholder="blur"
             blurDataURL={blur["/images/hero-mobile-v2.webp"]}
-            className="object-cover object-[50%_22%]"
+            className="object-cover object-[50%_14%]"
           />
         </motion.div>
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(20,5,8,0.45) 0%, rgba(20,5,8,0) 24%, rgba(28,8,12,0.4) 55%, rgba(28,8,12,0.9) 78%, rgba(28,8,12,0.97) 100%)",
+              "linear-gradient(to bottom, rgba(20,5,8,0.52) 0%, rgba(20,5,8,0) 20%, rgba(28,8,12,0.18) 46%, rgba(28,8,12,0.88) 64%, rgba(28,8,12,0.98) 84%, rgba(28,8,12,1) 100%)",
           }}
         />
       </div>
@@ -74,7 +74,7 @@ export default function Hero() {
             quality={75}
             placeholder="blur"
             blurDataURL={blur["/images/hero-model.webp"]}
-            className="object-cover object-center lg:object-right"
+            className="object-cover object-[72%_20%] lg:object-right"
           />
         </motion.div>
         {/* Subtle breathing ambient gold warmth */}
@@ -82,13 +82,13 @@ export default function Hero() {
           aria-hidden
           animate={{ opacity: [0.16, 0.3, 0.16], scale: [0.96, 1.04, 0.96] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute left-[10%] top-[28%] h-[420px] w-[420px] rounded-full bg-gold/15 blur-3xl"
+          className="pointer-events-none absolute left-[10%] top-[28%] h-[420px] w-[420px] rounded-full bg-gold/15 blur-3xl 2xl:h-[580px] 2xl:w-[580px]"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(24,6,10,0.78) 0%, rgba(24,6,10,0.45) 40%, rgba(24,6,10,0.05) 68%)",
+              "linear-gradient(90deg, rgba(24,6,10,0.84) 0%, rgba(24,6,10,0.52) 42%, rgba(24,6,10,0.06) 72%)",
           }}
         />
         <div
@@ -103,16 +103,16 @@ export default function Hero() {
       {/* Main Editorial Content */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 md:px-10 md:pb-16"
+        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-7 pt-24 md:px-10 md:pb-16 md:pt-28 2xl:max-w-[1680px] min-[2200px]:max-w-[1960px]"
       >
-        <div className="max-w-[38rem]">
+        <div className="max-w-[38rem] 2xl:max-w-[46rem] min-[2200px]:max-w-[54rem]">
           {/* Commanding Editorial Serif Headline */}
           <Lines
             as="h1"
             immediate
             delay={START}
             stagger={0.12}
-            className="group/title cursor-default font-display text-[2.7rem] font-medium uppercase leading-[0.98] tracking-[0.01em] text-ivory sm:text-[3.6rem] lg:text-[4.35rem]"
+            className="group/title cursor-default font-display text-[2.05rem] font-medium uppercase leading-[1.02] tracking-[0.01em] text-ivory sm:text-[3.4rem] lg:text-[4.35rem] 2xl:text-[5.25rem] min-[2200px]:text-[6.2rem]"
           >
             <span className="inline-block origin-left transition-all duration-500 ease-[var(--ease-royal)] hover:tracking-[0.035em] hover:text-champagne">
               Timeless
@@ -138,7 +138,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: START + 0.45 }}
-            className="mt-6 max-w-[31rem] text-[0.96rem] leading-[1.75] text-ivory/85 transition-colors duration-500 hover:text-ivory sm:text-[1.04rem]"
+            className="mt-3.5 max-w-[29rem] text-[0.88rem] leading-[1.65] text-ivory/85 transition-colors duration-500 hover:text-ivory sm:mt-6 sm:max-w-[31rem] sm:text-[1.04rem] sm:leading-[1.75] 2xl:max-w-[36rem] 2xl:text-[1.18rem]"
           >
             Exquisite gold jewellery crafted with precision, elegance, and a modern touch to celebrate your
             unique style.
@@ -149,14 +149,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: START + 0.52 }}
-            className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4"
+            className="mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-4"
           >
             <motion.a
               href="#collections"
               whileHover={{ y: -3, scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
               transition={{ duration: 0.28, ease: EASE }}
-              className="group relative inline-flex w-full items-center justify-center gap-3.5 overflow-hidden bg-gradient-to-r from-[#D9C08C] via-[#ECD7A8] to-[#C49E5C] px-8 py-4 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-[#320A15] shadow-[0_12px_34px_rgba(217,192,140,0.26)] ring-1 ring-inset ring-white/45 transition-all duration-500 hover:shadow-[0_18px_46px_rgba(217,192,140,0.48)] hover:ring-white/80 sm:w-auto"
+              className="group relative inline-flex w-full items-center justify-center gap-3.5 overflow-hidden bg-gradient-to-r from-[#D9C08C] via-[#ECD7A8] to-[#C49E5C] px-7 py-3.5 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#320A15] shadow-[0_12px_34px_rgba(217,192,140,0.26)] ring-1 ring-inset ring-white/45 transition-all duration-500 hover:shadow-[0_18px_46px_rgba(217,192,140,0.48)] hover:ring-white/80 sm:w-auto sm:px-8 sm:py-4 sm:text-[0.78rem]"
             >
               <span
                 aria-hidden
@@ -177,7 +177,7 @@ export default function Hero() {
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.985 }}
               transition={{ duration: 0.28, ease: EASE }}
-              className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden border border-gold/55 bg-maroon/35 px-6 py-4 text-[0.76rem] font-medium uppercase tracking-[0.18em] text-champagne backdrop-blur-sm transition-colors duration-500 hover:border-champagne hover:text-maroon sm:w-auto"
+              className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden border border-gold/55 bg-maroon/45 px-6 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-champagne backdrop-blur-sm transition-colors duration-500 hover:border-champagne hover:text-maroon sm:w-auto sm:py-4 sm:text-[0.76rem]"
             >
               <span
                 aria-hidden
