@@ -34,14 +34,14 @@ export default function Hero() {
           className="relative h-full w-full"
         >
           <Image
-            src="/images/hero-mobile-v2.webp"
+            src="/images/hero-mobile-v5.webp"
             alt="Model wearing JV Gold 22K floral necklace set, jhumkas and bangles"
             fill
             priority
+            unoptimized
             sizes="(max-width: 767px) 100vw, 1px"
-            quality={90}
             placeholder="blur"
-            blurDataURL={blur["/images/hero-mobile-v2.webp"]}
+            blurDataURL={blur["/images/hero-mobile-v5.webp"]}
             className="object-cover object-[50%_14%]"
           />
         </motion.div>
@@ -49,7 +49,7 @@ export default function Hero() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(20,5,8,0.52) 0%, rgba(20,5,8,0) 20%, rgba(28,8,12,0.18) 46%, rgba(28,8,12,0.88) 64%, rgba(28,8,12,0.98) 84%, rgba(28,8,12,1) 100%)",
+              "linear-gradient(to bottom, rgba(20,5,8,0.45) 0%, rgba(20,5,8,0) 16%, rgba(28,8,12,0) 48%, rgba(28,8,12,0.86) 66%, rgba(28,8,12,0.98) 85%, rgba(28,8,12,1) 100%)",
           }}
         />
       </div>
