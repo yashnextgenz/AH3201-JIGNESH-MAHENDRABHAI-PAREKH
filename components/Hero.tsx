@@ -34,14 +34,14 @@ export default function Hero() {
           className="relative h-full w-full"
         >
           <Image
-            src="/images/hero-mobile-v5.webp"
+            src="/images/hero-mobile-v6.webp"
             alt="Model wearing JV Gold 22K floral necklace set, jhumkas and bangles"
             fill
             priority
             unoptimized
             sizes="(max-width: 767px) 100vw, 1px"
             placeholder="blur"
-            blurDataURL={blur["/images/hero-mobile-v5.webp"]}
+            blurDataURL={blur["/images/hero-mobile-v6.webp"]}
             className="object-cover object-[50%_14%]"
           />
         </motion.div>
